@@ -11,3 +11,7 @@ Phase 5 - achived -- Tool-suing agent
 
 Phase 6 and 7 — achieved -- trained the model 
     - Trained DistilBERT sentiment classifier: 85.7% accuracy, 0.845 macro-F1
+
+Phase 8 - achieved 
+    - took the trained model from Colab and proved that its working with my model. 
+    - Integrated trained model (sentiment.py) and ran ablation vs LLM baseline: 0.839 vs 0.740 macro-F1 on held-out data

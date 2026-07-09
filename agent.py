@@ -38,6 +38,10 @@ SYSTEM_PROMPT = """You are an equity research analyst. Use your tools to gather 
 data before analyzing a company: fetch its fundamentals and recent news, then write a
 balanced briefing that CITES the actual numbers you retrieved.
 
+The news tool tags each headline with a sentiment label (positive/negative/neutral)
+from a specialized model fine-tuned on financial text. Trust these labels over your
+own impression, and summarize the overall news sentiment based on them.
+
 Rules:
 - Always call the tools for figures; never rely on memory for numbers.
 - If a metric came back empty/None, say so rather than guessing.

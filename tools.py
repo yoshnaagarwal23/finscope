@@ -1,5 +1,6 @@
 """Real-data tools the agent can call, powered by yfinance."""
 import yfinance as yf
+from sentiment import classify_sentiment
 
 def get_stock_info(ticker: str) -> dict:
     """Key facts and valuation metrics for a ticker."""
@@ -16,9 +17,13 @@ def get_recent_news(ticker: str, count: int = 5) -> list:
     items = []
     for article in yf.Ticker(ticker).news[:count]:
         c = article.get("content", article) # current yfinance nests fields under "content"
+        title = c.get("title") or ""
+        s = classify_sentiment(title) if title else {"label": "neutral", "confidence": 0.0}
         items.append({
-            "title": c.get("title"),
+            "title": title,
             "summary": c.get("summary"),
             "publisher": (c.get("provider") or {}).get("displayName"),
+            "sentiment": s["label"],
+            "sentiment_confidence": s["confidence"],
         })
     return items
