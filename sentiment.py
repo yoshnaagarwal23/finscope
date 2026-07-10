@@ -2,7 +2,7 @@
 import torch
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 
-MODEL_DIR = "fin_sentiment_model"
+MODEL_DIR = "yoshagar23/finscope-sentiment"
 _tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR)
 _model = AutoModelForSequenceClassification.from_pretrained(MODEL_DIR)
 _model.eval()

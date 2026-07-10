@@ -1,0 +1,10 @@
+streamlit
+anthropic
+python-dotenv
+yfinance
+torch
+transformers
+huggingface_hub
+sentence-transformers
+scikit-learn
+pandas
