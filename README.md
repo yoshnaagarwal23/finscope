@@ -45,7 +45,7 @@ git clone https://github.com/yoshnaagarwal23/finscope.git
 cd finscope
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirement.txt
+pip install -r requirements.txt
 echo "ANTHROPIC_API_KEY=your-key-here" > .env
 streamlit run app.py
 ```
