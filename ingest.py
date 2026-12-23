@@ -3,7 +3,7 @@ import json
 from sec_edgar_downloader import Downloader
 from bs4 import BeautifulSoup
 
-TICKER = "AAPL" 
+TICKER = "AAPL"
 
 dl = Downloader("FinScope", "agarwalyoshna@gmail.com", ".")
 dl.get("10-K", TICKER, limit=1, download_details=True)
@@ -19,13 +19,15 @@ for tag in soup(["script", "style"]):
 text = " ".join(soup.get_text(separator=" ").split())  # collapse whitespace
 print("Characters of text:", len(text))
 
+
 def chunk_text(text, size=200, overlap=40):
     words = text.split()
     chunks, start = [], 0
     while start < len(words):
-        chunks.append(" ".join(words[start:start +size]))
+        chunks.append(" ".join(words[start:start + size]))
         start += size - overlap
     return chunks
+
 
 chunks = chunk_text(text)
 print("Number of chunks:", len(chunks))

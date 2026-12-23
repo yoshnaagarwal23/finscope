@@ -8,3 +8,5 @@ huggingface_hub
 sentence-transformers
 scikit-learn
 pandas
+sec-edgar-downloader
+beautifulsoup4
