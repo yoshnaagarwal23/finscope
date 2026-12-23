@@ -13,7 +13,7 @@ def get_stock_info(ticker: str) -> dict:
 
 
 def get_recent_news(ticker: str, count: int = 5) -> list:
-    """Recent news headlines and summers for a ticker."""
+    """Recent news headlines and summaries for a ticker."""
     items = []
     for article in yf.Ticker(ticker).news[:count]:
         c = article.get("content", article) # current yfinance nests fields under "content"

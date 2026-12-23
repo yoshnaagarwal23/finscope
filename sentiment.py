@@ -1,4 +1,4 @@
-"""Financial sentiment classifier — loads YOUR fine-tuned DistilBERT."""
+"""Financial sentiment classifier — loads fine-tuned DistilBERT."""
 import torch
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 
@@ -22,6 +22,7 @@ if __name__ == "__main__":
         "The company reported record profits and raised its dividend.",
         "Shares plunged after the firm slashed its earnings forecast.",
         "The board will meet next Tuesday to review the agenda.",
+        "Today was a bad day."
     ]
     for t in tests:
         print(classify_sentiment(t), "<-", t)

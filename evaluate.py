@@ -33,7 +33,7 @@ def judge_faithfulness(data: dict, briefing: str) -> dict:
         model = "claude-haiku-4-5-20251001",
         max_tokens=150,
         system=JUDGE_SYSTEM,
-        messages=[{"role": "user", "content": f"DATA:\n{json.dumps(data, default=str)}\n\bBRIEFING:\n{briefing}"}],
+        messages=[{"role": "user", "content": f"DATA:\n{json.dumps(data, default=str)}\n\nBRIEFING:\n{briefing}"}],
     )
     raw = msg.content[0].text
     raw = raw[raw.find("{"): raw.rfind("}") + 1]
