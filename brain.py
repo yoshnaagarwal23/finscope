@@ -1,8 +1,8 @@
 import anthropic
 from dotenv import load_dotenv
 
-load_dotenv() #loads key from .env
-client = anthropic.Anthropic() #AUTO-reads ANTHROPIC_API_KEY
+load_dotenv()  # loads key from .env
+client = anthropic.Anthropic()  # auto-reads ANTHROPIC_API_KEY
 
 SYSTEM_PROMPT = """You are an experienced equity research analyst providing \
 objective analysis to an informed investor.
@@ -38,9 +38,11 @@ msg = client.messages.create(
     model="claude-haiku-4-5-20251001",
     max_tokens=600,
     system=SYSTEM_PROMPT,
-    messages=[{"role": "user", "content": EXAMPLE_Q},
-    {"role": "assistant", "content": EXAMPLE_A},
-    {"role": "user", "content": question},],
+    messages=[
+        {"role": "user", "content": EXAMPLE_Q},
+        {"role": "assistant", "content": EXAMPLE_A},
+        {"role": "user", "content": question},
+    ],
 )
 
 answer = msg.content[0].text

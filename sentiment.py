@@ -9,6 +9,7 @@ _model.eval()
 
 LABELS = {0: "negative", 1: "neutral", 2: "positive"}
 
+
 def classify_sentiment(text: str) -> dict:
     inputs = _tokenizer(text, return_tensors="pt", truncation=True, max_length=128)
     with torch.no_grad():
@@ -16,6 +17,7 @@ def classify_sentiment(text: str) -> dict:
     probs = torch.softmax(logits, dim=-1)[0]
     idx = int(probs.argmax())
     return {"label": LABELS[idx], "confidence": round(float(probs[idx]), 3)}
+
 
 if __name__ == "__main__":
     tests = [

@@ -16,11 +16,13 @@ TICKERS = ["AAPL", "MSFT", "KO", "NKE"]
 FORBIDDEN = ["i recommend", "you should buy", "you should sell", "strong buy",
              "strong sell", "buy now", "sell now", "i'd buy", "i'd sell"]
 
+
 def passes_guardrail(briefing: str) -> bool:
     text = briefing.lower()
     return not any(phrase in text for phrase in FORBIDDEN)
 
-# Layer 2: LLM-as-judge faithfulness 
+
+# Layer 2: LLM-as-judge faithfulness
 JUDGE_SYSTEM = """You evaluate a financial briefing for FAITHFULNESS to its source data.
 You get the raw DATA that was available and the BRIEFING that was written.
 Score 1-5 how faithful the briefing is:
@@ -28,9 +30,10 @@ Score 1-5 how faithful the briefing is:
 1 = several figures or claims are not supported by the DATA.
 Respond with ONLY JSON: {"faithfulness": <int 1-5>, "reason": "<one sentence>"}"""
 
+
 def judge_faithfulness(data: dict, briefing: str) -> dict:
     msg = client.messages.create(
-        model = "claude-haiku-4-5-20251001",
+        model="claude-haiku-4-5-20251001",
         max_tokens=150,
         system=JUDGE_SYSTEM,
         messages=[{"role": "user", "content": f"DATA:\n{json.dumps(data, default=str)}\n\nBRIEFING:\n{briefing}"}],
@@ -39,7 +42,8 @@ def judge_faithfulness(data: dict, briefing: str) -> dict:
     raw = raw[raw.find("{"): raw.rfind("}") + 1]
     return json.loads(raw)
 
-# Layer 3 - running the harness
+
+# Run the harness
 print(f"Evaluating the agent on {len(TICKERS)} tickers...\n")
 
 results = []

@@ -20,6 +20,7 @@ train_val, test = train_test_split(df, test_size=0.15, stratify=df["label"], ran
 sample = test.sample(150, random_state=42)
 labels = {"negative": 0, "neutral": 1, "positive": 2}
 
+
 def ask_llm(sentence: str) -> int:
     msg = client.messages.create(
         model="claude-haiku-4-5-20251001",
@@ -31,6 +32,7 @@ def ask_llm(sentence: str) -> int:
     word = msg.content[0].text.strip().lower()
     return labels.get(word, 1)   # default to neutral if it says something odd
 
+
 print(f"Scoring {len(sample)} test sentences with both methods...\n")
 
 your_preds, llm_preds, truth = [], [], []
@@ -40,7 +42,7 @@ for _, row in sample.iterrows():
     llm_preds.append(ask_llm(row["sentence"]))
 
 your_f1 = f1_score(truth, your_preds, average="macro")
-llm_f1  = f1_score(truth, llm_preds, average="macro")
+llm_f1 = f1_score(truth, llm_preds, average="macro")
 
 print(f"Your trained model  — macro-F1: {your_f1:.3f}")
 print(f"General LLM (Haiku)  — macro-F1: {llm_f1:.3f}")

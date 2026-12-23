@@ -3,6 +3,5 @@
 __pycache__/
 sec-edgar-filings/
 chunks.json
-.env
 fin_sentiment_model/
 *.zip

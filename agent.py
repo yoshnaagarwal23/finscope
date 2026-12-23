@@ -28,7 +28,7 @@ TOOLS = [
     },
 ]
 
-# 2. Map each tool name to the real Python Function
+# Map each tool name to the real Python function
 TOOL_FUNCTIONS = {
     "get_stock_info": tools.get_stock_info,
     "get_recent_news": tools.get_recent_news,
@@ -47,14 +47,15 @@ Rules:
 - If a metric came back empty/None, say so rather than guessing.
 - Give no buy/sell/hold call. Inform the decision; don't make it."""
 
+
 def run_agent(user_question: str) -> str:
     messages = [{"role": "user", "content": user_question}]
 
-    while True: 
+    while True:
         response = client.messages.create(
             model="claude-haiku-4-5-20251001",
             max_tokens=1200,
-            system= SYSTEM_PROMPT,
+            system=SYSTEM_PROMPT,
             tools=TOOLS,
             messages=messages,
         )
@@ -73,7 +74,7 @@ def run_agent(user_question: str) -> str:
                     try:
                         result = func(**block.input)
                     except Exception as e:
-                        result = {"error": str(e)}     # resport failure
+                        result = {"error": str(e)}     # report failure
                     tool_results.append({
                         "type": "tool_result",
                         "tool_use_id": block.id,
@@ -81,7 +82,7 @@ def run_agent(user_question: str) -> str:
                     })
             messages.append({"role": "user", "content": tool_results})
 
+
 if __name__ == "__main__":
     answer = run_agent("Give me a research briefing on Apple (AAPL).")
     print("\n" + "=" * 60 + "\n" + answer)
-    
